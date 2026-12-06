@@ -1,7 +1,7 @@
 # Onde Estou? — expo-location
 
-**Aluna:** Stéphany Lima Vital
-**Disciplina:** Desenvolvimento de Aplicativos Móveis Avançado — Prof. Renato de Sousa Gomide
+**Aluna:** Stéphany Lima Vital  
+**Disciplina:** Desenvolvimento de Aplicativos Móveis Avançado — Prof. Renato de Sousa Gomide  
 **Atividade:** Recursos do dispositivo com o Expo SDK
 
 ---
