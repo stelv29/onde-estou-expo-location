@@ -434,7 +434,7 @@ export default function LocalizacaoScreen() {
         />
 
         <Text variant="labelSmall" style={styles.rodape}>
-          Desenvolvimento de Aplicativos Móveis Avançado · IF Goiano – Campus Trindade
+          Desenvolvimento de Aplicativos Móveis · IF Goiano – Campus Trindade
         </Text>
       </ScrollView>
 

@@ -1,7 +1,7 @@
 # Onde Estou? — expo-location
 
 **Aluna:** Stéphany Lima Vital  
-**Disciplina:** Desenvolvimento de Aplicativos Móveis Avançado — Prof. Renato de Sousa Gomide  
+**Disciplina:** Desenvolvimento de Aplicativos Móveis — Prof. Renato de Sousa Gomide  
 **Atividade:** Recursos do dispositivo com o Expo SDK
 
 ---
@@ -88,9 +88,9 @@ Pela tabela *Platform Compatibility* da documentação, o módulo funciona em **
 | Objetivo | Verificar se o app pede a permissão e mostra a latitude, a longitude e a precisão da posição atual. |
 | Pré-condições | App executando com `npm run web` no Google Chrome em `http://localhost:8081`; permissão de localização concedida (ou ainda não solicitada). |
 | Passos | 1) Clicar em "Obter minha localização".<br>2) Se o Chrome perguntar, clicar em "Permitir".<br>3) Observar o card "Sua localização". |
-| Dados de entrada | Nenhum (a posição vem do navegador). No teste: latitude -16,6497 e longitude -49,4889 (Trindade-GO). |
+| Dados de entrada | Nenhum (a posição vem do navegador). No teste: latitude -16,6799 e longitude -49,2550 (Praça Cívica, Goiânia — um lugar público, usado só para simular). |
 | Resultado esperado | O chip do cabeçalho muda para "Permissão concedida", aparece a mensagem "Localização obtida com sucesso!" e o card "Sua localização" mostra o mapa com a posição, a latitude, a longitude, a precisão e o horário. |
-| Resultado obtido | O chip mudou para "Permissão concedida", a mensagem de sucesso apareceu e o card mostrou o mapa centralizado na posição, latitude -16.649700, longitude -49.488900 e precisão ± 20 m (sinal "excelente"). Captura: `screenshots/02-ct01-localizacao-obtida.png`. |
+| Resultado obtido | O chip mudou para "Permissão concedida", a mensagem de sucesso apareceu e o card mostrou o mapa centralizado na posição, latitude -16.679900, longitude -49.255000 e precisão ± 20 m (sinal "excelente"). Captura: `screenshots/02-ct01-localizacao-obtida.png`. |
 | Situação | **Aprovado** |
 
 ### CT02 – Permissão de localização negada (cenário de exceção)
@@ -114,9 +114,9 @@ Pela tabela *Platform Compatibility* da documentação, o módulo funciona em **
 | Objetivo | Verificar se o `watchPositionAsync` atualiza as coordenadas na tela quando a posição muda e se o acompanhamento para ao clicar no botão. |
 | Pré-condições | App executando com `npm run web` no Chrome; permissão concedida. Para simular o movimento no computador: DevTools (F12) › menu ⋮ › More tools › **Sensors** › Location. |
 | Passos | 1) Clicar em "Acompanhar em tempo real".<br>2) Mudar a localização (andar com o celular ou trocar as coordenadas em Sensors) três vezes.<br>3) Clicar em "Parar acompanhamento". |
-| Dados de entrada | Posições: (-16,6497; -49,4889) → (-16,6493; -49,4886) → (-16,6489; -49,4883) → (-16,6485; -49,4880). |
+| Dados de entrada | Posições: (-16,6799; -49,2550) → (-16,6795; -49,2547) → (-16,6791; -49,2544) → (-16,6787; -49,2541). |
 | Resultado esperado | Aparece a etiqueta "AO VIVO", o contador "Atualizações" e a distância "Percorrido" aumentam, a latitude/longitude mudam a cada nova posição e o rastro aparece no mapa. Ao parar, aparece a mensagem "Acompanhamento parado depois de N atualização(ões). Distância percorrida: X m." |
-| Resultado obtido | O contador chegou a 4 atualizações, a distância percorrida a 164 m, o rastro apareceu no mapa e o card mostrou a última posição (-16.648500; -49.488000) com a direção "Nordeste (36°) · movimento". Ao clicar em "Parar acompanhamento" apareceu "Acompanhamento parado depois de 4 atualização(ões). Distância percorrida: 164 m." Capturas: `screenshots/04-ct03-acompanhando.png` e `screenshots/04b-ct03-parado.png`. |
+| Resultado obtido | O contador chegou a 4 atualizações, a distância percorrida a 164 m, o rastro apareceu no mapa e o card mostrou a última posição (-16.678700; -49.254100) com a direção "Nordeste (36°) · movimento". Ao clicar em "Parar acompanhamento" apareceu "Acompanhamento parado depois de 4 atualização(ões). Distância percorrida: 164 m." Capturas: `screenshots/04-ct03-acompanhando.png` e `screenshots/04b-ct03-parado.png`. |
 | Situação | **Aprovado** |
 
 ### CT04 – Buscar endereço no navegador (cenário de exceção: recurso indisponível)
@@ -127,7 +127,7 @@ Pela tabela *Platform Compatibility* da documentação, o módulo funciona em **
 | Objetivo | Verificar se o app avisa que a conversão de coordenadas em endereço não existe na Web, em vez de travar. |
 | Pré-condições | App executando com `npm run web` no Chrome; localização já obtida (CT01). |
 | Passos | 1) Clicar em "Obter minha localização".<br>2) Clicar em "Buscar endereço". |
-| Dados de entrada | Coordenadas obtidas no passo 1 (-16,6497; -49,4889). |
+| Dados de entrada | Coordenadas obtidas no passo 1 (-16,6799; -49,2550). |
 | Resultado esperado | Aparece um aviso (laranja) dizendo que buscar endereço não está disponível no navegador, só no Android e no iOS. As coordenadas continuam na tela. |
 | Resultado obtido | O `reverseGeocodeAsync` devolveu uma lista vazia e o app mostrou: "Não foi possível encontrar o endereço. Buscar endereço (reverseGeocodeAsync) não está disponível no navegador, só no Android e no iOS." Captura: `screenshots/05-ct04-endereco-indisponivel-web.png`. |
 | Situação | **Aprovado** |
@@ -233,20 +233,32 @@ src/
 
 ### Capturas de tela
 
-As capturas foram feitas no Google Chrome com o app rodando em `npm run web`. Para que os testes tivessem sempre o mesmo resultado, a posição foi simulada pelo próprio Chrome (o mesmo recurso de DevTools › Sensors), com coordenadas de Trindade-GO.
+As capturas foram feitas no Google Chrome com o app rodando em `npm run web`, todas no mesmo tamanho (420 × 1100 px de tela). Para que os testes tivessem sempre o mesmo resultado e para não expor nenhuma localização pessoal, a posição foi simulada pelo próprio Chrome (o mesmo recurso de DevTools › Sensors) num lugar público, a Praça Cívica, em Goiânia. O avatar usa o apelido "Teste".
 
 **Casos de teste**
 
-| Tela inicial | CT01 – Localização obtida | CT02 – Permissão negada |
-|---|---|---|
-| ![Tela inicial](screenshots/01-tela-inicial.png) | ![CT01](screenshots/02-ct01-localizacao-obtida.png) | ![CT02](screenshots/03-ct02-permissao-negada.png) |
-
-| CT03 – Acompanhando | CT03 – Parado | CT04 – Endereço indisponível na Web |
-|---|---|---|
-| ![CT03](screenshots/04-ct03-acompanhando.png) | ![CT03 parado](screenshots/04b-ct03-parado.png) | ![CT04](screenshots/05-ct04-endereco-indisponivel-web.png) |
+<table>
+<tr>
+<td align="center" width="33%"><img src="screenshots/01-tela-inicial.png" width="250" alt="Tela inicial"><br><sub>Tela inicial</sub></td>
+<td align="center" width="33%"><img src="screenshots/02-ct01-localizacao-obtida.png" width="250" alt="CT01 – Localização obtida"><br><sub>CT01 – Localização obtida</sub></td>
+<td align="center" width="33%"><img src="screenshots/03-ct02-permissao-negada.png" width="250" alt="CT02 – Permissão negada"><br><sub>CT02 – Permissão negada</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><img src="screenshots/04-ct03-acompanhando.png" width="250" alt="CT03 – Acompanhando ao vivo"><br><sub>CT03 – Acompanhando ao vivo</sub></td>
+<td align="center" width="33%"><img src="screenshots/04b-ct03-parado.png" width="250" alt="CT03 – Acompanhamento parado"><br><sub>CT03 – Acompanhamento parado</sub></td>
+<td align="center" width="33%"><img src="screenshots/05-ct04-endereco-indisponivel-web.png" width="250" alt="CT04 – Endereço indisponível na Web"><br><sub>CT04 – Endereço indisponível na Web</sub></td>
+</tr>
+</table>
 
 **Diferenciais**
 
-| Criar avatar | Lugar salvo e graus/min/seg | Avatar andando com a seta | Compartilhar |
-|---|---|---|---|
-| ![Editor de avatar](screenshots/07-extra-editor-avatar.png) | ![Lugares salvos](screenshots/06-extra-locais-salvos.png) | ![Avatar andando](screenshots/08-extra-avatar-andando.png) | ![Compartilhar](screenshots/09-extra-compartilhar.png) |
+<table>
+<tr>
+<td align="center" width="33%"><img src="screenshots/07-extra-editor-avatar.png" width="250" alt="Criar avatar"><br><sub>Criar avatar</sub></td>
+<td align="center" width="33%"><img src="screenshots/08-extra-avatar-andando.png" width="250" alt="Avatar andando com a seta"><br><sub>Avatar andando com a seta</sub></td>
+<td align="center" width="33%"><img src="screenshots/06-extra-locais-salvos.png" width="250" alt="Lugar salvo e graus/min/seg"><br><sub>Lugar salvo e graus/min/seg</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><img src="screenshots/09-extra-compartilhar.png" width="250" alt="Compartilhar localização"><br><sub>Compartilhar localização</sub></td>
+</tr>
+</table>
