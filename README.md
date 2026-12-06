@@ -72,6 +72,7 @@ Pela tabela *Platform Compatibility* da documentação, o módulo funciona em **
 | `watchPositionAsync(options, callback, errorHandler?)` | `{ accuracy, timeInterval, distanceInterval }` e uma função chamada a cada nova posição | `Promise<LocationSubscription>` — objeto com `remove()` para parar | Acompanha a posição em tempo real (evento de mudança de localização). |
 | `hasServicesEnabledAsync()` | — | `Promise<boolean>` | Diz se o serviço de localização está ligado (na Web, se o navegador tem `navigator.geolocation`). |
 | `reverseGeocodeAsync(location)` | `{ latitude, longitude }` | `Promise<LocationGeocodedAddress[]>` (`street`, `city`, `region`, `country`...) | Converte coordenadas em endereço. Só Android/iOS. |
+| `watchHeadingAsync(callback)` | função que recebe `{ trueHeading, magHeading, accuracy }` | `Promise<LocationSubscription>` | Lê a bússola do aparelho (para onde ele está apontado). Só Android/iOS. |
 
 **Fontes:** [Documentação do expo-location](https://docs.expo.dev/versions/latest/sdk/location/) · [npm expo-location](https://www.npmjs.com/package/expo-location) · [MDN — Geolocation API](https://developer.mozilla.org/pt-BR/docs/Web/API/Geolocation_API) · [MDN — GeolocationPositionError](https://developer.mozilla.org/en-US/docs/Web/API/GeolocationPositionError) · [MDN — Permissions API](https://developer.mozilla.org/en-US/docs/Web/API/Permissions_API) · [MDN — Contextos seguros](https://developer.mozilla.org/pt-BR/docs/Web/Security/Secure_Contexts)
 
@@ -88,8 +89,8 @@ Pela tabela *Platform Compatibility* da documentação, o módulo funciona em **
 | Pré-condições | App executando com `npm run web` no Google Chrome em `http://localhost:8081`; permissão de localização concedida (ou ainda não solicitada). |
 | Passos | 1) Clicar em "Obter minha localização".<br>2) Se o Chrome perguntar, clicar em "Permitir".<br>3) Observar o card "Sua localização". |
 | Dados de entrada | Nenhum (a posição vem do navegador). No teste: latitude -16,6497 e longitude -49,4889 (Trindade-GO). |
-| Resultado esperado | O chip muda para "concedida", aparece a mensagem "Localização obtida com sucesso!" e o card mostra latitude, longitude, precisão e horário. |
-| Resultado obtido | O chip mudou para "concedida", a mensagem de sucesso apareceu e o card mostrou latitude -16.649700, longitude -49.488900 e precisão ± 20 m. Captura: `screenshots/02-ct01-localizacao-obtida.png`. |
+| Resultado esperado | O chip do cabeçalho muda para "Permissão concedida", aparece a mensagem "Localização obtida com sucesso!" e o card "Sua localização" mostra o mapa com a posição, a latitude, a longitude, a precisão e o horário. |
+| Resultado obtido | O chip mudou para "Permissão concedida", a mensagem de sucesso apareceu e o card mostrou o mapa centralizado na posição, latitude -16.649700, longitude -49.488900 e precisão ± 20 m (sinal "excelente"). Captura: `screenshots/02-ct01-localizacao-obtida.png`. |
 | Situação | **Aprovado** |
 
 ### CT02 – Permissão de localização negada (cenário de exceção)
@@ -101,8 +102,8 @@ Pela tabela *Platform Compatibility* da documentação, o módulo funciona em **
 | Pré-condições | App executando com `npm run web` no Chrome; localização **bloqueada** para o site (cadeado da barra de endereço › Localização › Bloquear). |
 | Passos | 1) Recarregar a página.<br>2) Clicar em "Obter minha localização". |
 | Dados de entrada | Permissão do navegador = "Bloquear". |
-| Resultado esperado | O chip mostra "negada" e aparece a mensagem de erro explicando como liberar a localização. Nenhuma coordenada é mostrada e o app continua funcionando. |
-| Resultado obtido | O chip ficou vermelho com "negada" e apareceu: "Permissão de localização negada. Para usar o app, clique no cadeado ao lado do endereço do site, permita a 'Localização' e recarregue a página." O app não travou. Captura: `screenshots/03-ct02-permissao-negada.png`. |
+| Resultado esperado | O chip do cabeçalho mostra "Permissão negada" e aparece a mensagem de erro explicando como liberar a localização. Nenhuma coordenada é mostrada e o app continua funcionando. |
+| Resultado obtido | O chip ficou vermelho com "Permissão negada" e apareceu: "Permissão de localização negada. Para usar o app, clique no cadeado ao lado do endereço do site, permita a 'Localização' e recarregue a página." O app não travou. Captura: `screenshots/03-ct02-permissao-negada.png`. |
 | Situação | **Aprovado** |
 
 ### CT03 – Acompanhar a posição em tempo real (cenário normal)
@@ -114,8 +115,8 @@ Pela tabela *Platform Compatibility* da documentação, o módulo funciona em **
 | Pré-condições | App executando com `npm run web` no Chrome; permissão concedida. Para simular o movimento no computador: DevTools (F12) › menu ⋮ › More tools › **Sensors** › Location. |
 | Passos | 1) Clicar em "Acompanhar em tempo real".<br>2) Mudar a localização (andar com o celular ou trocar as coordenadas em Sensors) três vezes.<br>3) Clicar em "Parar acompanhamento". |
 | Dados de entrada | Posições: (-16,6497; -49,4889) → (-16,6493; -49,4886) → (-16,6489; -49,4883) → (-16,6485; -49,4880). |
-| Resultado esperado | O contador "Atualizações" aumenta e a latitude/longitude mudam a cada nova posição. Ao parar, aparece a mensagem "Acompanhamento parado depois de N atualização(ões)". |
-| Resultado obtido | O contador chegou a 4 atualizações e o card mostrou a última posição (-16.648500; -49.488000). Ao clicar em "Parar acompanhamento" apareceu "Acompanhamento parado depois de 4 atualização(ões)." Capturas: `screenshots/04-ct03-acompanhando.png` e `screenshots/04b-ct03-parado.png`. |
+| Resultado esperado | Aparece a etiqueta "AO VIVO", o contador "Atualizações" e a distância "Percorrido" aumentam, a latitude/longitude mudam a cada nova posição e o rastro aparece no mapa. Ao parar, aparece a mensagem "Acompanhamento parado depois de N atualização(ões). Distância percorrida: X m." |
+| Resultado obtido | O contador chegou a 4 atualizações, a distância percorrida a 164 m, o rastro apareceu no mapa e o card mostrou a última posição (-16.648500; -49.488000) com a direção "Nordeste (36°) · movimento". Ao clicar em "Parar acompanhamento" apareceu "Acompanhamento parado depois de 4 atualização(ões). Distância percorrida: 164 m." Capturas: `screenshots/04-ct03-acompanhando.png` e `screenshots/04b-ct03-parado.png`. |
 | Situação | **Aprovado** |
 
 ### CT04 – Buscar endereço no navegador (cenário de exceção: recurso indisponível)
@@ -137,45 +138,104 @@ Pela tabela *Platform Compatibility* da documentação, o módulo funciona em **
 
 ## Parte 3 — Aplicativo
 
-**Onde Estou?** é um app de uma tela que mostra a localização atual, acompanha a posição em tempo real e trata permissão negada e recurso indisponível.
+**Onde Estou?** é um app de uma tela que mostra a sua localização num mapa, acompanha a posição em tempo real e trata permissão negada e recurso indisponível. Além do que a atividade pede, ele tem um avatar personalizável que anda no mapa, lugares salvos com distância e direção, e compartilhamento da localização.
 
 ### Como executar
 
+Requisitos: [Node.js](https://nodejs.org/) na versão LTS e o Google Chrome.
+
 ```bash
+git clone https://github.com/stelv29/onde-estou-expo-location.git
+cd onde-estou-expo-location
 npm install
 npm run web
 ```
 
-Abra **http://localhost:8081** no **Google Chrome** (não use o IP da máquina, porque o navegador só libera a localização em contexto seguro). Para testar no celular: `npx expo start` e ler o QR Code com o Expo Go.
+1. Abra **http://localhost:8081** no **Google Chrome**. Não use o IP da máquina (ex.: `http://192.168.0.10:8081`), porque o navegador só libera a localização em contexto seguro (HTTPS ou localhost).
+2. Clique em **"Obter minha localização"** e, quando o Chrome perguntar, clique em **"Permitir"**.
+3. Para simular movimento no computador (CT03 e avatar andando): DevTools (F12) › menu ⋮ › More tools › **Sensors** › Location, e troque as coordenadas com o "Acompanhar em tempo real" ligado.
 
-### Estrutura de pastas
+Para testar no celular: `npx expo start` e ler o QR Code com o app **Expo Go**. No celular também funcionam a bússola e a busca de endereço.
 
-```
-App.js
-src/
-├── components/
-│   └── ResultadoCard.js
-├── screens/
-│   └── LocalizacaoScreen.js
-└── theme/
-    └── tema.js
-```
+### Como executar cada caso de teste
+
+| Caso | O que fazer no app |
+|---|---|
+| CT01 | Clicar em "Obter minha localização" e permitir. |
+| CT02 | Bloquear a localização no cadeado da barra de endereço, recarregar e clicar em "Obter minha localização". |
+| CT03 | Clicar em "Acompanhar em tempo real", mudar a posição (andando ou em Sensors) e depois clicar em "Parar acompanhamento". |
+| CT04 | Obter a localização e clicar em "Buscar endereço". |
+
+### Funcionalidades
+
+**Pedidas na atividade**
+- Pedir a permissão de localização e mostrar o status no cabeçalho ("Permissão concedida", "negada" ou "não solicitada").
+- Obter a localização atual, com mapa, latitude, longitude, precisão e horário.
+- Acompanhar a posição em tempo real, com contador de atualizações, distância percorrida, velocidade e rastro no mapa.
+- Mensagens amigáveis para permissão negada, serviço indisponível, tempo esgotado e busca de endereço sem suporte na Web.
+
+**Diferenciais**
+- **Mapa dentro do app**, montado com as imagens do OpenStreetMap (sem chave de API), com zoom, círculo de precisão e pino pulsando.
+- **Avatar personalizável** (apelido, pele, cabelo, roupa e acessório). Ele substitui o pino no mapa, pula e balança quando você anda e vira para o lado do movimento.
+- **Seta de direção** num anel nos pés do avatar. No celular ela segue a bússola (`watchHeadingAsync`); no navegador, que não tem bússola, segue a direção do último movimento. O card mostra a direção por escrito, ex.: "Nordeste (36°) · movimento".
+- **Medidor de sinal** (Excelente, Boa ou Aproximada), calculado a partir da precisão devolvida pelo expo-location.
+- **Vários lugares salvos**, com nome e ícone (Casa, Escola, Carro...). O app mostra a distância e a direção até cada um, e o lugar escolhido como destino ganha uma bússola: "Siga para o sul, 214 m".
+- **Compartilhar a localização** pelo WhatsApp ou pelo menu de compartilhar do aparelho (no computador sem esse menu, o app copia a mensagem).
+- **Coordenadas em decimal ou em graus, minutos e segundos.**
+- O avatar e os lugares ficam **guardados no aparelho** (AsyncStorage, que na Web usa o `localStorage`), mesmo depois de fechar o app.
+- **Correção de um comportamento do expo-location na Web:** por padrão ele usa `maximumAge: Infinity`, então clicar de novo em "Obter minha localização" devolvia a posição antiga. O app passa `maximumAge: 0` para sempre buscar uma posição nova.
 
 ### Recursos do expo-location usados no código
 
 | Método / hook | Onde | Para quê |
 |---|---|---|
-| `useForegroundPermissions()` | `src/screens/LocalizacaoScreen.js` | Guardar o status da permissão (chip "concedida/negada") e pedir a permissão. |
-| `hasServicesEnabledAsync()` | `garantirPermissao()` | Conferir se o navegador tem serviço de localização. |
+| `useForegroundPermissions()` | `src/screens/LocalizacaoScreen.js` | Guardar o status da permissão (chip do cabeçalho) e pedir a permissão. |
+| `hasServicesEnabledAsync()` | `garantirPermissao()` | Conferir se o aparelho/navegador tem serviço de localização. |
 | `getCurrentPositionAsync()` | `handleObterLocalizacao()` | CT01 e CT02. |
-| `watchPositionAsync()` + `remove()` | `handleAcompanhar()` | CT03. |
+| `watchPositionAsync()` + `remove()` | `handleAcompanhar()` | CT03, rastro, distância percorrida e avatar andando. |
 | `reverseGeocodeAsync()` | `handleEndereco()` | CT04. |
+| `watchHeadingAsync()` | `useEffect` da bússola | Seta de direção no celular (não é chamada na Web). |
 
-**Tratamento de erros:** todas as chamadas ficam em `try/catch`, e antes de pegar a posição o app confere o `status` da permissão. A função `mensagemDeErro()` traduz os códigos da Geolocation API (1 = negada, 2 = posição indisponível, 3 = tempo esgotado) em mensagens amigáveis, mostradas na tela com `useState`. A interface usa o React Native Paper, com o mesmo tema da atividade anterior.
+**Tratamento de erros:** todas as chamadas ficam em `try/catch`, e antes de pegar a posição o app confere o `status` da permissão. A função `mensagemDeErro()` traduz os códigos da Geolocation API (1 = negada, 2 = posição indisponível, 3 = tempo esgotado) em mensagens amigáveis, mostradas na tela com `useState`.
+
+### Tecnologias
+
+- [Expo SDK 58](https://docs.expo.dev/) e React Native, rodando na Web com `react-native-web`
+- [`expo-location`](https://docs.expo.dev/versions/latest/sdk/location/), o módulo pesquisado
+- [React Native Paper](https://callstack.github.io/react-native-paper/) para os componentes visuais
+- [`@react-native-async-storage/async-storage`](https://react-native-async-storage.github.io/async-storage/) para guardar o avatar e os lugares
+- Imagens do mapa do [OpenStreetMap](https://www.openstreetmap.org/copyright) (© colaboradores do OpenStreetMap)
+
+### Estrutura de pastas
+
+```
+App.js                        # Providers (área segura e tema) e a tela
+src/
+├── screens/
+│   └── LocalizacaoScreen.js  # Tela única: usa o expo-location e junta tudo
+├── components/
+│   ├── Cabecalho.js          # Título, status da permissão, sinal e botão do avatar
+│   ├── MapaPreview.js        # Mapa do OpenStreetMap com avatar, rastro e lugares
+│   ├── Avatar.js             # Desenho do avatar (só com Views)
+│   ├── AvatarAnimado.js      # Animação de andar e seta de direção
+│   ├── EditorAvatar.js       # Janela para criar o avatar
+│   ├── LocaisSalvos.js       # Lista de lugares e janela para salvar um lugar
+│   ├── CompartilharDialogo.js# Compartilhar pelo WhatsApp ou outros apps
+│   ├── Estatisticas.js       # Atualizações, distância percorrida e velocidade
+│   └── ResultadoCard.js      # Mensagem de sucesso, erro ou aviso
+├── storage/
+│   └── armazenamento.js      # Salvar e ler dados no aparelho
+├── theme/
+│   └── tema.js               # Cores do app
+└── utils/
+    └── geo.js                # Distância, direção, graus/min/seg e contas do mapa
+```
 
 ### Capturas de tela
 
 As capturas foram feitas no Google Chrome com o app rodando em `npm run web`. Para que os testes tivessem sempre o mesmo resultado, a posição foi simulada pelo próprio Chrome (o mesmo recurso de DevTools › Sensors), com coordenadas de Trindade-GO.
+
+**Casos de teste**
 
 | Tela inicial | CT01 – Localização obtida | CT02 – Permissão negada |
 |---|---|---|
@@ -184,3 +244,9 @@ As capturas foram feitas no Google Chrome com o app rodando em `npm run web`. Pa
 | CT03 – Acompanhando | CT03 – Parado | CT04 – Endereço indisponível na Web |
 |---|---|---|
 | ![CT03](screenshots/04-ct03-acompanhando.png) | ![CT03 parado](screenshots/04b-ct03-parado.png) | ![CT04](screenshots/05-ct04-endereco-indisponivel-web.png) |
+
+**Diferenciais**
+
+| Criar avatar | Lugar salvo e graus/min/seg | Avatar andando com a seta | Compartilhar |
+|---|---|---|---|
+| ![Editor de avatar](screenshots/07-extra-editor-avatar.png) | ![Lugares salvos](screenshots/06-extra-locais-salvos.png) | ![Avatar andando](screenshots/08-extra-avatar-andando.png) | ![Compartilhar](screenshots/09-extra-compartilhar.png) |
